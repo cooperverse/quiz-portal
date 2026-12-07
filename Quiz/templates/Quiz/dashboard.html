@@ -1,0 +1,29 @@
+{% extends 'Quiz/base.html' %}
+{% block content %}
+<h2>Welcome, {{ participant.name }}</h2>
+<h4 class="mt-4">Available Quizzes</h4>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Your Score</th>
+        <th></th>
+    </tr>
+    {% for row in rows %}
+    <tr>
+        <td>{{ row.quiz.title }}</td>
+        <td>{{ row.quiz.description }}</td>
+        {% if row.result %}
+            <td>{{ row.result.score }} / {{ row.result.total }}</td>
+            <td><a href="{% url 'result' row.quiz.id %}" class="btn btn-sm btn-success">View Result</a></td>
+        {% else %}
+            <td>Not taken</td>
+            <td><a href="{% url 'take_quiz' row.quiz.id %}" class="btn btn-sm btn-primary">Start Quiz</a></td>
+        {% endif %}
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No quizzes yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'Quiz/base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+    <h2>Manage Quizzes</h2>
+    <a href="{% url 'quiz_add' %}" class="btn btn-primary">+ Add Quiz</a>
+</div>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Questions</th>
+        <th>Actions</th>
+    </tr>
+    {% for quiz in quizzes %}
+    <tr>
+        <td>{{ quiz.title }}</td>
+        <td>{{ quiz.description }}</td>
+        <td>{{ quiz.question_set.count }}</td>
+        <td>
+            <a href="{% url 'quiz_detail' quiz.id %}" class="btn btn-sm btn-primary">Questions</a>
+            <a href="{% url 'quiz_results' quiz.id %}" class="btn btn-sm btn-success">Results</a>
+            <a href="{% url 'quiz_edit' quiz.id %}" class="btn btn-sm btn-secondary">Edit</a>
+            <form method="post" action="{% url 'quiz_delete' quiz.id %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-danger"
+                        onclick="return confirm('Delete this quiz with all its questions and results?')">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No quizzes yet. Click "Add Quiz".</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

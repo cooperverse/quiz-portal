@@ -1,0 +1,37 @@
+{% extends 'Quiz/base.html' %}
+{% block content %}
+<h2>{{ quiz.title }} - Result</h2>
+
+<div class="row text-center my-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5>Your Score</h5>
+                <h1>{{ result.score }} / {{ result.total }}</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5>Your Position</h5>
+                <h1>{{ position }} <small class="text-muted">of {{ total_participants }}</small></h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>All Participants</h4>
+<table class="table table-bordered">
+    <tr><th>Name</th><th>Institution</th><th>Score</th></tr>
+    {% for r in all_results %}
+    <tr>
+        <td>{{ r.participant.name }}</td>
+        <td>{{ r.participant.institution }}</td>
+        <td>{{ r.score }} / {{ r.total }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{% url 'dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+{% endblock %}

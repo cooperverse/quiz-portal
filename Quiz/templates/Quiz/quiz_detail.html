@@ -1,0 +1,57 @@
+{% extends 'Quiz/base.html' %}
+{% block content %}
+<h2>{{ quiz.title }}</h2>
+<p>{{ quiz.description }}</p>
+
+<div class="mb-4">
+    <a href="{% url 'question_add' quiz.id %}" class="btn btn-primary">+ Add Question</a>
+    <a href="{% url 'quiz_edit' quiz.id %}" class="btn btn-secondary">Edit Quiz</a>
+    <a href="{% url 'quiz_results' quiz.id %}" class="btn btn-success">Results</a>
+    <a href="{% url 'manage_quizzes' %}" class="btn btn-outline-secondary">Back</a>
+</div>
+
+{% for q in questions %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5>{{ forloop.counter }}. {{ q.question }}</h5>
+
+        {% if not q.has_correct %}
+            <p class="text-danger">Warning: this question has no correct option yet.</p>
+        {% endif %}
+
+        <ul class="list-group mb-3">
+            {% for option in q.option_set.all %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>
+                    {{ option.option }}
+                    {% if option.is_correct %}
+                        <span class="badge bg-success">Correct</span>
+                    {% endif %}
+                </span>
+                <span>
+                    <a href="{% url 'option_edit' option.id %}" class="btn btn-sm btn-secondary">Edit</a>
+                    <form method="post" action="{% url 'option_delete' option.id %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-danger"
+                                onclick="return confirm('Delete this option?')">Delete</button>
+                    </form>
+                </span>
+            </li>
+            {% empty %}
+            <li class="list-group-item">No options yet.</li>
+            {% endfor %}
+        </ul>
+
+        <a href="{% url 'option_add' q.id %}" class="btn btn-sm btn-primary">+ Add Option</a>
+        <a href="{% url 'question_edit' q.id %}" class="btn btn-sm btn-secondary">Edit Question</a>
+        <form method="post" action="{% url 'question_delete' q.id %}" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-danger"
+                    onclick="return confirm('Delete this question?')">Delete Question</button>
+        </form>
+    </div>
+</div>
+{% empty %}
+<p>No questions yet. Click "Add Question".</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'Quiz/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <h2>{{ heading }}</h2>
+        <p>Quiz: <b>{{ quiz.title }}</b></p>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="text-danger">{{ error }}</div>
+
+            <div class="mb-3">
+                <label class="form-label">Question</label>
+                <input type="text" name="question" class="form-control" value="{{ form.question.value|default:'' }}">
+                <div class="text-danger">{{ form.question.errors }}</div>
+            </div>
+
+            <label class="form-label">Options (write at least 2, then select the correct one)</label>
+            {% for row in rows %}
+            <div class="input-group mb-2">
+                <div class="input-group-text">
+                    <input class="form-check-input mt-0" type="radio" name="correct" value="{{ row.number }}" {% if row.is_correct %}checked{% endif %}>
+                </div>
+                <input type="text" name="option{{ row.number }}" class="form-control" placeholder="Option {{ row.number }}" value="{{ row.text }}">
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary mt-2">Save</button>
+            <a href="{% url 'quiz_detail' quiz.id %}" class="btn btn-secondary mt-2">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
